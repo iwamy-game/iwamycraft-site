@@ -1,0 +1,111 @@
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 */
+:root {
+  --gutter: max(6%, (100% - 68rem) / 2);
+  --chapter-font: Georgia, "Times New Roman", serif;
+  --gap: 1.5rem;
+}
+.site-header { padding-inline: var(--gutter); border: none; }
+.site-nav a { font: 800 0.875rem/1 var(--font-body); min-height: 44px; }
+.hero { height: clamp(19rem, 30vw, 29rem); align-items: center; }
+.hero-media img { object-position: 50% 31%; }
+.hero-shade { background: linear-gradient(90deg, var(--color-hero-shade-mid), transparent 70%); }
+.hero-copy { padding-inline: var(--gutter); }
+.hero-copy h1 { width: min(36%, 30rem); }
+.hero-intro { margin-top: 1.25rem; font-size: 1rem; line-height: 1.8; opacity: 1; }
+.spread { margin-inline: var(--gutter); padding-block: 4rem 0; border: none; }
+.chapter { display: flex; align-items: end; gap: 1.25rem; margin-bottom: var(--gap); }
+.chapter h2 { font: bold 3rem/1 var(--chapter-font); }
+.chapter::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-bottom: .5rem;
+  background: var(--color-line-strong);
+}
+.cast, .cast::before, .cast::after {
+  width: 2rem;
+  height: 2rem;
+  background: url("../games/nene/nene-flower-quest-character-sprites.png") -2rem 0 / 24rem 16rem;
+  image-rendering: pixelated;
+}
+.cast { order: 1; position: relative; margin-inline: 2.25rem; margin-bottom: .375rem; }
+.cast::before, .cast::after { content: ""; position: absolute; }
+.cast::before { right: 2.25rem; background-position-x: -14rem; }
+.cast::after { left: 2.25rem; background-position-x: -8rem; }
+
+.games-grid:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.game-card { background: none; border: none; border-radius: 0; overflow: visible; }
+.game-card:only-child .game-card-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+}
+.game-card-media { aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
+.game-card-media img { image-rendering: pixelated; }
+button.game-card-link {
+  width: 100%; color: inherit; background: none; padding: 0; border: 0;
+  text-align: start; font: inherit; cursor: zoom-in;
+}
+.preview { background: var(--color-background); overflow: auto; padding: 1rem; }
+.preview:not(:has(img + img)) { max-width: 44rem; }
+.preview h3 { padding: .5rem 3rem 1rem 0; font-size: 1.125rem; }
+.preview .lightbox-close { font-size: 1.75rem; }
+.scenes { display: flex; gap: 1rem; align-items: center; }
+.scenes img { flex: 1; min-width: 0; max-height: 72svh; object-fit: contain; }
+.scenes img:first-child { image-rendering: pixelated; }
+@media (max-width: 40rem) {
+  .scenes { flex-direction: column; }
+  .scenes img { flex: none; width: 100%; }
+}
+.status-label { inset: 1rem auto auto 1rem; font-size: .875rem; }
+.game-card-copy { padding: 1rem 0 0; }
+.game-card:only-child .game-card-copy { padding: 0; }
+.game-card-copy h3 { font-size: 1.375rem; text-wrap: balance; }
+
+.prints { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: var(--gap); }
+.prints button { border: 0; border-radius: var(--radius-md); aspect-ratio: auto; }
+.prints button:first-child { grid-row: span 2; }
+.prints img { object-fit: contain; }
+.prints .art-detail img { padding: 4%; }
+.about-copy { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.about-identity, .about-copy p, .email-link { margin: 0; }
+.links-section { padding-block: 1.5rem 4rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+.site-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  padding: 2rem var(--gutter); gap: 1rem; }
+.site-footer img { width: 12rem; }
+.site-footer small { margin: 0; }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 5%; --gap: 1rem; }
+  .game-card-copy h3 { font-size: 1.125rem; }
+  .game-card:only-child .game-card-link { gap: 4%; grid-template-columns: 1.25fr 1fr; }
+  .hero-copy h1 { width: 44%; }
+  .chapter h2 { font-size: 2.5rem; }
+}
+@media (max-width: 47.99rem) {
+  .brand img { width: 6.5rem; }
+  .site-header { gap: .5rem; }
+  .site-nav { gap: .75rem; }
+  .site-nav a { font-size: .75rem; }
+  .hero { height: clamp(14rem, 58vw, 19rem); align-items: end; }
+  .hero-shade { background: linear-gradient(30deg, var(--color-hero-shade-deep), transparent 80%); }
+  .hero-copy { padding-block: 1.5rem; }
+  .hero-copy h1 { width: min(62%, 17rem); }
+  .hero-intro { font-size: .875rem; margin-top: .75rem; line-height: 1.6; }
+  .spread { padding-top: 2.5rem; }
+  .chapter { gap: .75rem; }
+  .chapter h2 { font-size: 2rem; }
+  .cast { margin-bottom: .125rem; }
+  .game-card:only-child .game-card-link, .games-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .prints { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .prints button:first-child { grid-column: span 2; grid-row: auto; }
+  .about-copy { gap: 1rem; }
+  .links-section { padding-block: 1rem 2rem; gap: .5rem; }
+  .social-icon-list { gap: .25rem; }
+}
+@media (max-width: 23rem) {
+  .brand img { width: 5.5rem; }
+  .site-nav { gap: .5rem; }
+  .game-card-copy h3 { font-size: 1rem; }
+}

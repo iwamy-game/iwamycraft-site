@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="IWAMYCRAFT（イワミクラフト）。いわみしょうが作る短編探索RPGや、ゲームの世界を描いたイラストを紹介しています。">
+    <meta name="description" content="IWAMYCRAFT（イワミクラフト）。いわみしょうが作る短編RPGや、ゲームの世界を描いたイラストを紹介しています。">
     <meta property="og:type" content="website">
     <meta property="og:title" content="IWAMYCRAFT">
-    <meta property="og:description" content="いわみしょうが作る短編探索RPGや、ゲームの世界を描いたイラストを紹介しています。">
+    <meta property="og:description" content="いわみしょうが作る短編RPGや、ゲームの世界を描いたイラストを紹介しています。">
     <meta property="og:url" content="https://www.iwamycraft.com/">
     <meta property="og:image" content="https://www.iwamycraft.com/assets/ogp-logo-base.png">
     <meta property="og:image:alt" content="IWAMYCRAFTのロゴ">
@@ -18,16 +18,18 @@
     <link rel="icon" href="assets/favicon.ico" sizes="any">
     <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="tokens.css?v=20260930-7">
-    <link rel="stylesheet" href="styles.css?v=20261011-1">
-    <script defer src="games-data.js?v=20261208-1"></script>
-    <script defer src="site.js?v=20260930-7"></script>
+    <link rel="stylesheet" href="css/tokens.css?v=20260930-7">
+    <link rel="stylesheet" href="css/styles.css?v=20261011-1">
+    <link rel="stylesheet" href="css/index5.css">
+    <script defer src="data/games.js?v=4games"></script>
+    <script defer src="data/art.js"></script>
+    <script defer src="js/site.js?v=4games"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="IWAMYCRAFT トップ">
-        <img src="assets/iwamycraft_logo_dark.png" width="772" height="292" alt="IWAMYCRAFT">
+        <img src="assets/brand/iwamycraft_logo_dark.png" width="2400" height="471" alt="IWAMYCRAFT">
       </a>
       <nav class="site-nav" aria-label="主要ナビゲーション">
         <a href="#works">GAMES</a>
@@ -39,28 +41,29 @@
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <picture class="hero-media">
-          <source srcset="assets/hero-mobile.jpg" media="(max-width: 47.99rem)" type="image/jpeg">
-          <source srcset="assets/hero-desktop.jpg" media="(min-width: 48rem)" type="image/jpeg">
-          <img src="assets/hero-desktop.jpg" width="2400" height="480" alt="IWAMYCRAFTのメインビジュアル" decoding="async" fetchpriority="high">
+          <source srcset="assets/art/hero-mobile.jpg" media="(max-width: 47.99rem)" type="image/jpeg">
+          <source srcset="assets/art/hero-main-web.jpg" media="(min-width: 48rem)" type="image/jpeg">
+          <img src="assets/art/hero-desktop.jpg" width="2400" height="480" alt="IWAMYCRAFTのメインビジュアル" decoding="async" fetchpriority="high">
         </picture>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-copy">
           <h1 id="hero-title" class="hero-title-logo">
-            <img src="assets/iwamycraft_logotype_white.png" width="2400" height="455" alt="IWAMYCRAFT">
+            <img src="assets/brand/iwamycraft_logotype_white.png" width="2400" height="455" alt="IWAMYCRAFT">
           </h1>
-          <p class="hero-intro">短編ゲームとイラストを制作する、IWAMYCRAFTの公式サイトです。</p>
+          <p class="hero-intro">短編RPGとイラストを制作する<br>IWAMYCRAFTの公式サイトです</p>
         </div>
       </section>
 
-      <section class="section works-section" id="works" aria-labelledby="works-title">
-        <header class="section-heading">
+      <section class="spread works-section" id="works" aria-labelledby="works-title">
+        <header class="chapter">
           <h2 id="works-title">GAMES</h2>
+          <span class="cast" aria-hidden="true"></span>
         </header>
         <div class="games-grid" id="games-grid" aria-live="polite">
           <article class="game-card game-card-static">
-            <a class="game-card-link" href="works/nene-flower-quest.html" aria-label="ネネは花を咲かせたい！の詳細を見る">
+            <a class="game-card-link" href="games/nene/index.html" aria-label="ネネは花を咲かせたい！の詳細を見る">
               <figure class="game-card-media">
-                <img src="assets/nene-flower-quest-gameplay.png" width="1508" height="1112" loading="lazy" decoding="async" alt="ネネは花を咲かせたい！のゲーム画面">
+                <img src="games/nene/nene-flower-quest-gameplay.png" width="1508" height="1112" loading="lazy" decoding="async" alt="ネネは花を咲かせたい！のゲーム画面">
                 <span class="status-label">制作中</span>
               </figure>
               <div class="game-card-copy">
@@ -71,24 +74,17 @@
         </div>
       </section>
 
-      <section class="section art-section" id="illustration" aria-labelledby="art-title">
-        <header class="section-heading compact-heading">
+      <section class="spread art-section" id="illustration" aria-labelledby="art-title">
+        <header class="chapter">
           <h2 id="art-title">ART</h2>
         </header>
-        <div class="art-collection">
-          <div class="art-layout">
-            <button class="illustration-thumb art-feature" type="button" data-gallery-index="0" data-full-src="assets/iwamycraft-character-illustration-web.jpg" aria-label="IWAMYCRAFTのキャラクターイラストを大きく表示">
-              <img src="assets/iwamycraft-character-illustration-thumb.jpg" width="400" height="400" loading="lazy" decoding="async" alt="IWAMYCRAFTのキャラクターイラスト">
-              <span class="illustration-caption">Illustration</span>
-            </button>
-            <button class="illustration-thumb art-detail" type="button" data-gallery-index="1" data-full-src="assets/nene-flower-quest-character-sprites.png" aria-label="ネネは花を咲かせたい！のキャラクタースプライトを大きく表示">
-              <img src="assets/nene-flower-quest-character-sprites.png" width="768" height="512" loading="lazy" decoding="async" alt="ネネは花を咲かせたい！のキャラクタースプライト">
-              <span class="illustration-caption">Character works</span>
-            </button>
-            <button class="illustration-thumb art-feature" type="button" data-gallery-index="2" data-full-src="assets/hero-main-web.jpg" aria-label="IWAMYCRAFTのメインビジュアル原画を大きく表示">
-              <img src="assets/hero-main-thumb.jpg" width="400" height="400" loading="lazy" decoding="async" alt="IWAMYCRAFTのメインビジュアル原画">
-              <span class="illustration-caption">Main visual</span>
-            </button>
+        <div class="collection">
+          <div class="prints" data-gallery="prints">
+            <noscript>
+              <img src="assets/art/iwamycraft-character-illustration-web.jpg" width="1600" height="1600" loading="lazy" decoding="async" alt="月明かりの下でグラスを手にする人物と、手前の二人">
+              <img src="assets/art/hero-main-web.jpg" width="2000" height="1414" loading="lazy" decoding="async" alt="IWAMYCRAFTのメインビジュアル原画">
+              <img src="games/nene/nene-flower-quest-character-sprites.png" width="768" height="512" loading="lazy" decoding="async" alt="ネネは花を咲かせたい！のキャラクタースプライト">
+            </noscript>
           </div>
           <a class="illustration-more" href="https://www.pixiv.net/users/88117464" target="_blank" rel="noopener noreferrer" aria-label="pixivでもっと見る">
             <span>もっと見る</span><span aria-hidden="true">▶︎</span><img src="assets/social/pixiv.svg" width="28" height="28" alt="">
@@ -114,20 +110,20 @@
         </div>
       </dialog>
 
-      <section class="section about-section" id="about" aria-labelledby="about-title">
+      <section class="spread about-section" id="about" aria-labelledby="about-title">
+        <header class="chapter"><h2 id="about-title">CREATOR</h2></header>
         <div class="about-copy">
-          <h2 id="about-title">CREATOR</h2>
           <div class="about-identity">
             <div class="about-mark" aria-hidden="true">
               <span class="about-sprite"></span>
             </div>
             <h3>いわみしょう</h3>
           </div>
-          <p>短編探索RPGやイラストを個人で制作しています。</p>
+          <p>短編RPGやイラストを個人で制作しています。</p>
         </div>
       </section>
 
-      <section class="section links-section" id="links" aria-labelledby="links-title">
+      <section class="spread links-section" id="links" aria-labelledby="links-title">
         <h2 class="visually-hidden" id="links-title">LINKS</h2>
         <ul class="social-icon-list" aria-label="外部サービス一覧">
           <li><a class="social-icon-link" href="https://twitter.com/iwamy_s" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><img src="assets/social/x.svg" width="48" height="48" alt=""></a></li>
@@ -144,9 +140,17 @@
     </main>
 
     <footer class="site-footer">
-      <img src="assets/iwamycraft_logotype_dark.png" width="1129" height="323" alt="IWAMYCRAFT">
+      <img src="assets/brand/iwamycraft_logotype_dark.png"  alt="IWAMYCRAFT">
       <small>&copy; 2026 IWAMYCRAFT / いわみしょう</small>
     </footer>
+
+    <dialog class="lightbox preview" aria-labelledby="preview-title">
+      <form method="dialog">
+        <button class="lightbox-close" aria-label="閉じる" autofocus>×</button>
+      </form>
+      <h3 id="preview-title"></h3>
+      <div class="scenes"></div>
+    </dialog>
 
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ad9c7e18a9a74dd8a6b2a23b549dd7f2"}'></script>
   </body>

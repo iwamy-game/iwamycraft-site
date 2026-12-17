@@ -25,9 +25,9 @@ summary: >
 - サイト全体をゲーム風UIやドット絵UIにはしない。レトロ感は作品素材の中で扱う。
 - ゲーム作品を主役にし、作品ごとの詳細は独立ページへ分ける。
 - 存在しない作品、公開先、説明文、画像は作らない。公開先がない場合は実際の制作状況を非操作のテキストで示し、作品一覧と詳細ページの状態を一致させる。ネネの現在の状態は `制作中`。
-- 作品追加は `games-data.js` のデータ更新で行う。
-- HERO画像はPC用 `assets/hero-desktop.jpg` と、768px未満用 `assets/hero-mobile.jpg` を差し替えて更新する。
-- ネネ作品ページのキービジュアルは `assets/nene-flower-quest-key-visual.jpg` と幅別派生を同時に更新する。画像更新時の照合先は `README.md` の「更新時の確認」を参照する。
+- 作品追加は `data/games.js` のデータ更新で行う。
+- HERO画像はPC用 `assets/art/hero-desktop.jpg` と、768px未満用 `assets/art/hero-mobile.jpg` を差し替えて更新する。
+- ネネ作品ページのキービジュアルは `games/nene/nene-flower-quest-key-visual.jpg` と幅別派生を同時に更新する。画像更新時の照合先は `README.md` の「更新時の確認」を参照する。
 - 一覧の大型画像には軽量サムネイルを使い、イラスト元画像はライトボックスを開いた時だけ読み込む。元から小容量の素材はそのまま使い、作品キービジュアルは幅別画像を配信する。
 - 公開URLとOGPは `https://www.iwamycraft.com/` を基準にする。SNS上の実表示は公開後に確認する。
 - 動きはhover程度とし、`prefers-reduced-motion` に対応する。

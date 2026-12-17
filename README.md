@@ -1,16 +1,24 @@
 # 06_HP
 
+## 更新手順
+
+HTMLは直接開ける。JSのパスはトップページからの相対指定。
+
+- ゲーム追加: `games/<slug>/` に画像と詳細ページを置き、`data/games.js` に追記。`index.html` と一覧 `games.html` が同じデータを使う。旧ネネURLは `works/nene-flower-quest.html` から転送。
+- ART追加: `assets/art/` に画像を置き、`data/art.js` に追記。通常版は正方形サムネイル、試作版は原画を使う。JS無効時の代替表示は各HTML内。
+- トップと一覧は `css/index5.css` を共用。作品に `href` があれば詳細へ、なければ画面を拡大。`art` にイラストのIDを指定すると原画も表示する。
+
 ## 現行トップページ
 
 - `index.html`: 1ページ完結型の公式ホームページ
-- `tokens.css`: 色、文字、余白、角丸、動きの共通トークン
-- `styles.css`: トップ、作品詳細、404の共通スタイル
-- `games-data.js`: トップへ表示するゲーム作品データ
-- `site.js`: 作品カードの描画とイラスト表示
+- `css/tokens.css`: 色、文字、余白、角丸、動きの共通トークン
+- `css/styles.css`: トップ、作品詳細、404の共通スタイル
+- `data/games.js`: トップへ表示するゲーム作品データ
+- `js/site.js`: 作品カードの描画とイラスト表示
 - 主要ナビゲーションは `GAMES / ART / CREATOR` とし、外部リンクはCREATOR直下にまとめる。
-- `assets/hero-desktop.jpg`: PC用HERO画像（2400 × 480px）
-- `assets/hero-mobile.jpg`: 768px未満のスマートフォン用HERO画像（960 × 480px）
-- `works/nene-flower-quest.html`: 作品詳細ページの初期例
+- `assets/art/hero-desktop.jpg`: PC用HERO画像（2400 × 480px）
+- `assets/art/hero-mobile.jpg`: 768px未満のスマートフォン用HERO画像（960 × 480px）
+- `games/nene/index.html`: 作品詳細ページの初期例
 - イラスト一覧の大型JPEGは400pxの軽量サムネイルを使い、元画像はライトボックスを開いた時だけ読み込む。元から小容量の素材はそのまま使う。
 - ネネのキービジュアルは640px・1280px・2000pxを表示幅に合わせて配信する。
 - OGPとcanonicalは `https://www.iwamycraft.com/` を正規URLとする。公開後のSNS上の実表示は未確認。
@@ -22,17 +30,17 @@ GitHub Pages で公開するホームページ用フォルダ。
 ## 役割
 
 - `index.html`: 公開ページ本体
-- `works/nene-flower-quest.html`: 「ネネは花を咲かせたい！」固有ページ
-- `styles.css`: 見た目
+- `games/nene/index.html`: 「ネネは花を咲かせたい！」固有ページ
+- `css/styles.css`: 見た目
 - `pixel-home.html`: ピクセル背景案
-- `pixel-home.css`: ピクセル背景案の見た目
+- `css/pixel-home.css`: ピクセル背景案の見た目
 - `index3.html`: 注釈付きワイヤーフレーム準拠案
-- `index3.css`: 注釈付きワイヤーフレーム準拠案の見た目
+- `css/index3.css`: 注釈付きワイヤーフレーム準拠案の見た目
 - `index4.html`: 作品と作者を好きになってもらう目的から再設計した作品ポータル案
-- `index4.css`: 作品ポータル案の見た目
+- `css/index4.css`: 作品ポータル案の見た目
 - `portal.html`: 4つのページ案を比較する統合入口
-- `portal.css`: 統合入口の見た目
-- `assets/`: 公開ページで使う素材
+- `css/portal.css`: 統合入口の見た目
+- `assets/brand/` と `assets/art/`: ブランド素材とイラスト。作品固有の画像は `games/<作品名>/` に置く。
   - `iwamycraft_logo_*.png`: ロゴ一式
   - `nene-flower-quest-title.png`: 作品タイトル画面
   - `nene-flower-quest-gameplay.png`: 作品プレイ画面
@@ -53,7 +61,7 @@ GitHub Pages で公開するホームページ用フォルダ。
 
 Iwamycraft のトップページはブランド入口として扱い、作品ごとの詳しい紹介は固有ページで扱う。
 
-- 作品が公開段階に近づいたら、`works/nene-flower-quest.html` のような固有ページを追加する。
+- 作品が公開段階に近づいたら、`games/nene/index.html` のような固有ページを追加する。
 - 固有ページには、概要、スクリーンショット、ジャンル、プレイ時間、対応環境、あらすじ、キャラクター、公開先、クレジットを置く。
 - ファミコンの説明書のような冊子イメージの画像を作る予定があるため、固有ページはその冊子ビジュアルを見せる場所としても設計する。
 - トップページの作品一覧は、最新作から順に並べる入口に留める。
@@ -85,9 +93,9 @@ GitHub 側では、リポジトリの `Settings` → `Pages` → `Build and depl
 ### 更新時の確認
 
 - 画像を差し替えたら、同じ画像の派生も同時に更新する。イラストは `iwamycraft-character-illustration.jpg` と `iwamycraft-character-illustration-thumb.jpg`、ネネは `nene-flower-quest-key-visual.jpg` と `-640.jpg` / `-1280.jpg` を照合し、HTMLの寸法と `srcset` も確認する。派生版が元画像より重い場合は採用しない。
-- 共有CSSを変更したら、`index.html`、`works/` 内の作品ページ、`404.html` と同じCSSを使う旧案ページの参照バージョンを揃える。トークンは各HTMLから一度だけ読み込む。
+- 共有CSSを変更したら、`index.html`、`games/` 内の作品ページ、`404.html` と同じCSSを使う旧案ページの参照バージョンを揃える。トークンは各HTMLから一度だけ読み込む。
 - ナビやセクションIDを変更したら、上記ページのリンク先も確認する。`404.html` は存在しない深いURLで表示されるため、独自ドメイン直下を基準にしたルート相対URLを使う。
-- 作品状態を変更したら、`games-data.js`、トップのJavaScript無効時表示、作品詳細を照合する。
+- 作品状態を変更したら、`data/games.js`、トップのJavaScript無効時表示、作品詳細を照合する。
 - コード上の参照確認とブラウザの表示確認を区別する。実表示は320 / 375 / 414 / 768pxとPC幅で確認し、未実施の場合は記録する。
 
 ### 公開対象

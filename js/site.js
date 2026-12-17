@@ -1,13 +1,35 @@
 (() => {
+  const preview = document.querySelector(".preview");
+  function showGame(game, image) {
+    const scenes = preview.querySelector(".scenes");
+    preview.querySelector("h3").textContent = game.title;
+    scenes.replaceChildren(image.cloneNode());
+    const art = game.art && window.IWAMY_ART?.find(item => item.id === game.art);
+    if (art) {
+      const illustration = new Image();
+      illustration.alt = art.previewAlt || art.alt;
+      illustration.src = art.src;
+      scenes.append(illustration);
+    }
+    preview.showModal();
+    preview.scrollTop = 0;
+  }
+
+  preview?.addEventListener("click", event => {
+    const bounds = preview.getBoundingClientRect();
+    if (event.target === preview && (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom)) preview.close();
+  });
+
   const grid = document.querySelector("#games-grid");
   const games = window.IWAMY_GAMES;
   if (grid && Array.isArray(games) && games.length > 0) {
     grid.replaceChildren(...games.map((game) => {
       const article = document.createElement("article");
       article.className = "game-card";
-      const link = document.createElement("a");
+      const link = document.createElement(game.href ? "a" : "button");
       link.className = "game-card-link";
-      link.href = game.href;
+      if (game.href) link.href = game.href;
       link.setAttribute("aria-label", `${game.title}の詳細を見る`);
       const figure = document.createElement("figure");
       figure.className = "game-card-media";
@@ -21,6 +43,12 @@
       const status = document.createElement("span");
       status.className = "status-label";
       status.textContent = game.status;
+      if (!game.href) {
+        link.type = "button";
+        link.setAttribute("aria-haspopup", "dialog");
+        link.setAttribute("aria-label", game.title + "の制作中の画面を見る");
+        link.addEventListener("click", () => showGame(game, image));
+      }
       figure.append(image, status);
       const copy = document.createElement("div");
       copy.className = "game-card-copy";
@@ -30,6 +58,34 @@
       link.append(figure, copy);
       article.append(link);
       return article;
+    }));
+  }
+
+  const gallery = document.querySelector("[data-gallery]");
+  if (gallery && window.IWAMY_ART?.length) {
+    const large = gallery.dataset.gallery === "prints";
+    const items = [...window.IWAMY_ART];
+    if (large) items.sort((a, b) => Number(!!a.pixel) - Number(!!b.pixel));
+    gallery.replaceChildren(...items.map(item => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "illustration-thumb " + (item.pixel ? "art-detail" : "art-feature");
+      button.dataset.art = item.id;
+      button.dataset.fullSrc = item.src;
+      const image = document.createElement("img");
+      const small = !large && item.thumb;
+      image.src = small || item.src;
+      image.width = small ? 400 : item.width;
+      image.height = small ? 400 : item.height;
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.alt = large && item.previewAlt || item.alt;
+      const caption = document.createElement("span");
+      caption.className = large ? "illustration-caption visually-hidden" : "illustration-caption";
+      caption.textContent = large && item.previewCaption || item.caption;
+      button.setAttribute("aria-label", (large && item.previewCaption || item.alt) + "を大きく表示");
+      button.append(image, caption);
+      return button;
     }));
   }
 

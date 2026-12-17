@@ -688,7 +688,7 @@ main {
   display: block;
   width: 64px;
   height: 64px;
-  background-image: url("assets/iwamy-sho-walk-sprite.png");
+  background-image: url("../assets/brand/iwamy-sho-walk-sprite.png");
   background-position: 0 0;
   background-repeat: no-repeat;
   background-size: 192px 256px;
